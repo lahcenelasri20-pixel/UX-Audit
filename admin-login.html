@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - UX Audit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        :root {
+            --bg-deep: #0f0f0f;
+            --bg-primary: #171717;
+            --bg-surface: #1a1a1a;
+            --border-subtle: #242424;
+            --border-default: #2e2e2e;
+            --border-prominent: #363636;
+            --border-light: #393339;
+            --text-primary: #fafafa;
+            --text-secondary: #b4b4b4;
+            --text-muted: #898989;
+            --brand-green: #3ecf8e;
+            --brand-green-light: #00c573;
+            --green-border: rgba(62, 207, 142, 0.3);
+            --error: #ef4444;
+            --font-primary: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-mono: 'Source Code Pro', 'Office Code Pro', Menlo, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 24px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .login-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .login-logo i {
+            color: var(--brand-green);
+        }
+
+        .login-logo span {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .login-form {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-family: var(--font-primary);
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            border: 1px solid var(--border-default);
+            border-radius: 10px;
+            outline: none;
+            transition: all 200ms ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--brand-green);
+            box-shadow: 0 0 0 3px rgba(62, 207, 142, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .form-error.visible {
+            display: block;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: 500;
+            font-family: var(--font-primary);
+            color: var(--bg-deep);
+            background: var(--brand-green);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-green-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .login-footer a {
+            color: var(--text-muted);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .login-footer a:hover {
+            color: var(--brand-green);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-default);
+        }
+
+        .divider span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .demo-credentials {
+            background: rgba(62, 207, 142, 0.08);
+            border: 1px solid var(--green-border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .demo-title {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--brand-green);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .demo-info {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .password-toggle:hover {
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            display: none;
+        }
+
+        .btn-primary.loading .loading-spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="login-logo">
+                <i data-lucide="zap" width="32" height="32"></i>
+                <span>UX Audit</span>
+            </div>
+            <h1 class="login-title">Welcome back</h1>
+            <p class="login-subtitle">Sign in to your admin dashboard</p>
+        </div>
+
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" id="email" class="form-input" placeholder="admin@uxaudit.com" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" class="form-input" placeholder="Enter your password" style="padding-right: 48px;" required>
+                    <button type="button" class="password-toggle" id="togglePassword">
+                        <i data-lucide="eye" width="18" height="18"></i>
+                    </button>
+                </div>
+                <p class="form-error" id="errorMessage">Invalid email or password</p>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitBtn">
+                <span class="loading-spinner"></span>
+                <span class="btn-text">Sign in</span>
+            </button>
+
+            <div class="divider">
+                <span>Demo</span>
+            </div>
+
+            <div class="demo-credentials">
+                <div class="demo-title">Test Credentials</div>
+                <div class="demo-info">
+                    Email: admin@uxaudit.com<br>
+                    Password: admin123
+                </div>
+            </div>
+        </form>
+
+        <div class="login-footer">
+            <a href="index.html">← Back to website</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+        lucide.createIcons();
+
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const togglePassword = document.getElementById('togglePassword');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            togglePassword.innerHTML = type === 'password' 
+                ? '<i data-lucide="eye" width="18" height="18"></i>' 
+                : '<i data-lucide="eye-off" width="18" height="18"></i>';
+            lucide.createIcons();
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            errorMessage.classList.remove('visible');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            if (email === 'admin@uxaudit.com' && password === 'admin123') {
+                localStorage.setItem('adminLoggedIn', 'true');
+                localStorage.setItem('adminEmail', email);
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                errorMessage.classList.add('visible');
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                
+                gsap.from(form, {
+                    x: -10,
+                    duration: 0.1,
+                    repeat: 3,
+                    yoyo: true
+                });
+            }
+        });
+
+        gsap.from('.login-container', {
+            opacity: 0,
+            y: 30,
+            duration: 0.8,
+            ease: 'power3.out'
+        });
+    </script>
+</body>
+</html>
