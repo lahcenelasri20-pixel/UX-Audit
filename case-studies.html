@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies - UX Audit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        .archive-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 24px;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .archive-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(15, 15, 15, 0.85) 0%, rgba(15, 15, 15, 0.95) 100%);
+            pointer-events: none;
+        }
+
+        .archive-hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(62, 207, 142, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(62, 207, 142, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        
+        .archive-hero-content {
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .archive-title {
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+        
+        .archive-subtitle {
+            font-size: 18px;
+            line-height: 1.56;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        
+        .archive-filters {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--bg-primary);
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: transparent;
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+        
+        .filter-btn:hover {
+            color: var(--text-secondary);
+            border-color: var(--border-prominent);
+        }
+        
+        .filter-btn.active {
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+            background: var(--bg-primary);
+        }
+        
+        .archive-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding: 48px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .archive-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+        
+        .archive-card:hover {
+            border-color: var(--border-prominent);
+            transform: translateY(-4px);
+        }
+        
+        .archive-card-image {
+            aspect-ratio: 16/10;
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+        
+        .archive-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .archive-card-content {
+            padding: 20px;
+        }
+        
+        .archive-card-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--brand-green);
+            padding: 4px 8px;
+            background: rgba(62, 207, 142, 0.1);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+        }
+        
+        .archive-card-title {
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .archive-card-description {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .archive-card-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        
+        .archive-meta-item {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .archive-meta-value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .archive-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 64px;
+            color: var(--text-muted);
+        }
+        
+        @media (max-width: 1024px) {
+            .archive-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .archive-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .archive-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <span class="logo-text">UX Audit</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#work" class="nav-link">Work</a>
+                <a href="case-studies.html" class="nav-link">Case Studies</a>
+                <a href="articles.html" class="nav-link">Articles</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <a href="index.html#contact" class="nav-cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="archive-hero">
+            <div class="archive-hero-bg"></div>
+            <div class="archive-hero-pattern"></div>
+            <div class="archive-hero-content">
+                <span class="section-label">CASE STUDIES</span>
+                <h1 class="archive-title">All Case Studies</h1>
+                <p class="archive-subtitle">A collection of UX audits and design projects that showcase my approach to solving complex usability challenges.</p>
+            </div>
+        </section>
+
+        <div class="archive-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="mobile">Mobile App</button>
+            <button class="filter-btn" data-filter="web">Web Platform</button>
+            <button class="filter-btn" data-filter="dashboard">Dashboard</button>
+            <button class="filter-btn" data-filter="fintech">Fintech</button>
+            <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+            <button class="filter-btn" data-filter="healthcare">Healthcare</button>
+        </div>
+
+        <section class="archive-grid" id="case-studies">
+            <article class="archive-card" data-category="mobile fintech">
+                <div class="archive-card-image">
+                    <img src="assets/banking app.webp" alt="Banking App UI" class="archive-card-img">
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Mobile App</span>
+                    <h3 class="archive-card-title">Banking App UX Audit</h3>
+                    <p class="archive-card-description">Identified 12 critical usability issues and proposed improvements that increased task completion rate by 34%.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">12</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">34%</span> Improvement</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="web ecommerce">
+                <div class="archive-card-image">
+                    <img src="assets/E-commerce.webp" alt="E-commerce UI" class="archive-card-img">
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Web Platform</span>
+                    <h3 class="archive-card-title">E-commerce Checkout Flow</h3>
+                    <p class="archive-card-description">Redesigned the checkout process based on audit findings, reducing cart abandonment by 28%.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">8</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">28%</span> Drop ↓</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="web healthcare">
+                <div class="archive-card-image">
+                    <img src="assets/Healtcare.webp" alt="Healthcare Portal UI" class="archive-card-img">
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Web App</span>
+                    <h3 class="archive-card-title">Healthcare Portal Audit</h3>
+                    <p class="archive-card-description">Accessibility-focused audit that improved WCAG compliance from 62% to 94%.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">15</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">94%</span> WCAG</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="dashboard">
+                <div class="archive-card-image">
+                    <img src="assets/analytics dashboard.webp" alt="Analytics Dashboard UI" class="archive-card-img">
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Dashboard</span>
+                    <h3 class="archive-card-title">SaaS Analytics Dashboard</h3>
+                    <p class="archive-card-description">Simplified complex data visualization, improving user understanding by 45%.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">10</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">45%</span> Comprehension</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="mobile fintech">
+                <div class="archive-card-image">
+                    <div class="archive-card-img" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">💳</span>
+                    </div>
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Mobile App</span>
+                    <h3 class="archive-card-title">Wallet App Redesign</h3>
+                    <p class="archive-card-description">Complete redesign of a mobile wallet app focused on reducing friction in peer-to-peer transfers.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">7</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">41%</span> Time ↓</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="web">
+                <div class="archive-card-image">
+                    <div class="archive-card-img" style="background: linear-gradient(135deg, #2d1b4e 0%, #1a1a2e 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">🎓</span>
+                    </div>
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Web Platform</span>
+                    <h3 class="archive-card-title">EdTech Learning Platform</h3>
+                    <p class="archive-card-description">UX audit of an online learning platform that improved course completion rates by 52%.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">11</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">52%</span> Completion ↑</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="dashboard">
+                <div class="archive-card-image">
+                    <div class="archive-card-img" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">📊</span>
+                    </div>
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Dashboard</span>
+                    <h3 class="archive-card-title">Data Analytics Platform</h3>
+                    <p class="archive-card-description">Redesigned reporting tools for better data storytelling and decision-making support.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">9</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">38%</span> Efficiency ↑</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="mobile">
+                <div class="archive-card-image">
+                    <div class="archive-card-img" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">🍔</span>
+                    </div>
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Mobile App</span>
+                    <h3 class="archive-card-title">Food Delivery App</h3>
+                    <p class="archive-card-description">Optimized the ordering flow and delivery tracking for a food delivery service, increasing orders by 23%.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">6</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">23%</span> Orders ↑</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="web healthcare">
+                <div class="archive-card-image">
+                    <div class="archive-card-img" style="background: linear-gradient(135deg, #134e5e 0%, #71b280 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">💊</span>
+                    </div>
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Web App</span>
+                    <h3 class="archive-card-title">Pharmacy Portal</h3>
+                    <p class="archive-card-description">Improved prescription management and refill process for better patient experience.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">8</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">56%</span> Time ↓</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="web ecommerce">
+                <div class="archive-card-image">
+                    <div class="archive-card-img" style="background: linear-gradient(135deg, #3a1c71 0%, #d76d77 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">🏪</span>
+                    </div>
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Web Platform</span>
+                    <h3 class="archive-card-title">Marketplace Search Experience</h3>
+                    <p class="archive-card-description">Enhanced search and filtering functionality for a multi-vendor marketplace.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">5</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">67%</span> Search ↑</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="dashboard fintech">
+                <div class="archive-card-image">
+                    <div class="archive-card-img" style="background: linear-gradient(135deg, #000428 0%, #004e92 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">📈</span>
+                    </div>
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Dashboard</span>
+                    <h3 class="archive-card-title">Investment Dashboard</h3>
+                    <p class="archive-card-description">Redesigned portfolio visualization for retail investors, improving financial literacy scores.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">12</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">48%</span> Literacy ↑</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="archive-card" data-category="mobile">
+                <div class="archive-card-image">
+                    <div class="archive-card-img" style="background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">🚗</span>
+                    </div>
+                </div>
+                <div class="archive-card-content">
+                    <span class="archive-card-tag">Mobile App</span>
+                    <h3 class="archive-card-title">Rideshare Driver App</h3>
+                    <p class="archive-card-description">UX improvements for driver onboarding and trip management features.</p>
+                    <div class="archive-card-meta">
+                        <span class="archive-meta-item"><span class="archive-meta-value">9</span> Issues</span>
+                        <span class="archive-meta-item"><span class="archive-meta-value">31%</span> Onboarding ↓</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">⚡ UX Audit</span>
+                <p class="footer-tagline">Making products better, one audit at a time.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <a href="index.html#work" class="footer-link">Work</a>
+                    <a href="case-studies.html" class="footer-link">Case Studies</a>
+                    <a href="articles.html" class="footer-link">Articles</a>
+                    <a href="index.html#about" class="footer-link">About</a>
+                    <a href="index.html#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Social</h4>
+                    <a href="#" class="footer-link">LinkedIn</a>
+                    <a href="#" class="footer-link">Twitter</a>
+                    <a href="#" class="footer-link">Dribbble</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 UX Audit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.archive-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filter = btn.dataset.filter;
+
+                    cards.forEach(card => {
+                        const categories = card.dataset.category.split(' ');
+                        if (filter === 'all' || categories.includes(filter)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Audit Case Studies</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <span class="logo-text">UX Audit</span>
+            </a>
+            <div class="nav-links">
+                <a href="#work" class="nav-link">Work</a>
+                <a href="case-studies.html" class="nav-link">Case Studies</a>
+                <a href="articles.html" class="nav-link">Articles</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <a href="#contact" class="nav-cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-pattern"></div>
+            <div class="hero-container">
+                <span class="hero-label">CASE STUDIES</span>
+                <h1 class="hero-headline">Making products<br>more usable,<br>one audit at a time.</h1>
+                <p class="hero-subtext">I conduct thorough UX audits to identify usability issues and recommend actionable improvements that drive results.</p>
+                <div class="hero-cta">
+                    <a href="#work" class="btn-primary">View Case Studies</a>
+                    <a href="#about" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="work-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-label">SELECTED WORK</span>
+                    <h2 class="section-title">Recent Case Studies</h2>
+                </div>
+                <div class="case-studies-grid">
+                    <article class="case-card">
+                        <div class="card-image">
+                            <img src="assets/banking app.webp" alt="Banking App UI" class="card-img">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Mobile App</span>
+                            <h3 class="card-title">Banking App UX Audit</h3>
+                            <p class="card-description">Identified 12 critical usability issues and proposed improvements that increased task completion rate by 34%.</p>
+                            <div class="card-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">12</span>
+                                    <span class="metric-label">Issues Found</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">34%</span>
+                                    <span class="metric-label">Improvement</span>
+                                </div>
+                            </div>
+                            <a href="case-study-1.html" class="card-link">View Case Study →</a>
+                        </div>
+                    </article>
+
+                    <article class="case-card">
+                        <div class="card-image">
+                            <img src="assets/E-commerce.webp" alt="E-commerce Checkout UI" class="card-img">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Web Platform</span>
+                            <h3 class="card-title">E-commerce Checkout Flow</h3>
+                            <p class="card-description">Redesigned the checkout process based on audit findings, reducing cart abandonment by 28%.</p>
+                            <div class="card-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">8</span>
+                                    <span class="metric-label">Issues Found</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">28%</span>
+                                    <span class="metric-label">Drop Reduction</span>
+                                </div>
+                            </div>
+                            <a href="case-study-2.html" class="card-link">View Case Study →</a>
+                        </div>
+                    </article>
+
+                    <article class="case-card">
+                        <div class="card-image">
+                            <img src="assets/Healtcare.webp" alt="Healthcare Portal UI" class="card-img">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Web App</span>
+                            <h3 class="card-title">Healthcare Portal Audit</h3>
+                            <p class="card-description">Accessibility-focused audit that improved WCAG compliance from 62% to 94%.</p>
+                            <div class="card-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">15</span>
+                                    <span class="metric-label">Issues Found</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">94%</span>
+                                    <span class="metric-label">WCAG Score</span>
+                                </div>
+                            </div>
+                            <a href="case-study-3.html" class="card-link">View Case Study →</a>
+                        </div>
+                    </article>
+
+                    <article class="case-card">
+                        <div class="card-image">
+                            <img src="assets/analytics dashboard.webp" alt="Analytics Dashboard UI" class="card-img">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Dashboard</span>
+                            <h3 class="card-title">SaaS Analytics Dashboard</h3>
+                            <p class="card-description">Simplified complex data visualization, improving user understanding by 45%.</p>
+                            <div class="card-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">10</span>
+                                    <span class="metric-label">Issues Found</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">45%</span>
+                                    <span class="metric-label">Comprehension</span>
+                                </div>
+                            </div>
+                            <a href="case-study-4.html" class="card-link">View Case Study →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="section-container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <span class="section-label">ABOUT ME</span>
+                        <h2 class="section-title">I'm a UX Designer focused on audit & research</h2>
+                        <p class="about-text">With over 5 years of experience in UX design, I've conducted audits for startups and Fortune 500 companies alike. My approach combines heuristic evaluation, user research, and data-driven insights to uncover usability issues that matter most.</p>
+                        <div class="about-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span class="feature-text">Heuristic Evaluation</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span class="feature-text">User Testing</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span class="feature-text">Accessibility Audits</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span class="feature-text">Competitive Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-visual">
+                        <div class="visual-card">
+                            <span class="visual-stat">50+</span>
+                            <span class="visual-label">Audits Completed</span>
+                        </div>
+                        <div class="visual-card">
+                            <span class="visual-stat">200+</span>
+                            <span class="visual-label">Issues Identified</span>
+                        </div>
+                        <div class="visual-card">
+                            <span class="visual-stat">40%</span>
+                            <span class="visual-label">Avg. Improvement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="contact-bg"></div>
+            <div class="section-container">
+                <div class="contact-content">
+                    <span class="section-label">GET IN TOUCH</span>
+                    <h2 class="section-title">Let's work together</h2>
+                    <p class="contact-text">Ready to improve your product's user experience? I'd love to hear about your project.</p>
+                    <a href="mailto:hello@uxaudit.com" class="btn-primary">hello@uxaudit.com</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo"><i data-lucide="zap"></i> UX Audit</span>
+                <p class="footer-tagline">Making products better, one audit at a time.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <a href="#work" class="footer-link">Work</a>
+                    <a href="case-studies.html" class="footer-link">Case Studies</a>
+                    <a href="#about" class="footer-link">About</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Social</h4>
+                    <a href="#" class="footer-link">LinkedIn</a>
+                    <a href="#" class="footer-link">Twitter</a>
+                    <a href="#" class="footer-link">Dribbble</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 UX Audit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

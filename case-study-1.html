@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking App UX Audit - UX Case Study</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0f0f0f;
+            --bg-primary: #171717;
+            --bg-surface: #1a1a1a;
+            --border-subtle: #242424;
+            --border-default: #2e2e2e;
+            --border-prominent: #363636;
+            --border-light: #393939;
+            --text-primary: #fafafa;
+            --text-secondary: #b4b4b4;
+            --text-muted: #898989;
+            --brand-green: #3ecf8e;
+            --brand-green-light: #00c573;
+            --green-border: rgba(62, 207, 142, 0.3);
+            --font-primary: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-mono: 'Source Code Pro', 'Office Code Pro', Menlo, monospace;
+        }
+
+        .detail-hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 80px;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .detail-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(62, 207, 142, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(62, 207, 142, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .detail-hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .detail-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--brand-green);
+            margin-bottom: 24px;
+            padding: 8px 16px;
+            border: 1px solid var(--green-border);
+            border-radius: var(--radius-pill);
+        }
+
+        .detail-title {
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+
+        .detail-subtitle {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+
+        .detail-meta-grid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .detail-meta-item {
+            text-align: center;
+        }
+
+        .detail-meta-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .detail-meta-value {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .detail-image-section {
+            padding: 0;
+            background: var(--bg-deep);
+        }
+
+        .detail-hero-image {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .detail-hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .detail-section {
+            padding: 80px 24px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .detail-section:last-child {
+            border-bottom: none;
+        }
+
+        .detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .detail-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--brand-green);
+            margin-bottom: 16px;
+        }
+
+        .detail-section-title {
+            font-size: 36px;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .detail-text {
+            font-size: 17px;
+            line-height: 1.75;
+            color: var(--text-secondary);
+        }
+
+        .detail-text p {
+            margin-bottom: 20px;
+        }
+
+        .detail-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .challenge-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: all var(--transition-normal);
+        }
+
+        .challenge-card:hover {
+            border-color: var(--border-prominent);
+        }
+
+        .challenge-number {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--brand-green);
+            margin-bottom: 16px;
+        }
+
+        .challenge-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .challenge-description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(62, 207, 142, 0.1);
+            border: 1px solid var(--green-border);
+            border-radius: 50%;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--brand-green);
+            font-weight: 500;
+        }
+
+        .step-content h4 {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .step-content p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .findings-table {
+            margin-top: 32px;
+        }
+
+        .finding-row {
+            display: grid;
+            grid-template-columns: 50px 1fr 120px 100px;
+            gap: 24px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .finding-row:first-child {
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .finding-id {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--brand-green);
+        }
+
+        .finding-name {
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .finding-severity {
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            text-align: center;
+        }
+
+        .severity-high {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        .severity-medium {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+        }
+
+        .severity-low {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+        }
+
+        .finding-impact {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .results-section {
+            background: var(--bg-deep);
+            padding: 80px 24px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .result-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--brand-green);
+        }
+
+        .result-value {
+            font-size: 56px;
+            font-weight: 400;
+            color: var(--brand-green);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .result-label {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .result-change {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .solution-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .solution-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+        }
+
+        .solution-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .solution-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(62, 207, 142, 0.1);
+            border-radius: var(--radius-md);
+            font-size: 20px;
+        }
+
+        .solution-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .solution-description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .quote-section {
+            background: var(--bg-surface);
+            border-left: 3px solid var(--brand-green);
+            padding: 32px 32px 32px 40px;
+            margin: 48px 0;
+        }
+
+        .quote-text {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        .quote-author {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        .nav-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .nav-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .nav-card:hover {
+            border-color: var(--border-prominent);
+        }
+
+        .nav-card-image {
+            width: 100px;
+            height: 70px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .nav-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-card-content {
+            flex: 1;
+        }
+
+        .nav-card-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .nav-card-title {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding: 12px 24px;
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-pill);
+            transition: all var(--transition-fast);
+            margin-bottom: 32px;
+        }
+
+        .back-btn:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .detail-title {
+                font-size: 36px;
+            }
+
+            .detail-meta-grid {
+                gap: 24px;
+            }
+
+            .challenge-grid,
+            .solution-cards,
+            .nav-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .finding-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .process-step {
+                grid-template-columns: 40px 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">UX Audit</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#work" class="nav-link">Work</a>
+                <a href="case-studies.html" class="nav-link">Case Studies</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <a href="index.html#contact" class="nav-cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="detail-hero">
+            <div class="detail-hero-bg"></div>
+            <div class="detail-hero-content">
+                <span class="detail-tag">Case Study 01</span>
+                <h1 class="detail-title">Banking App UX Audit</h1>
+                <p class="detail-subtitle">A comprehensive usability audit of a mobile banking application that identified critical issues and transformed the user experience.</p>
+                <div class="detail-meta-grid">
+                    <div class="detail-meta-item">
+                        <div class="detail-meta-label">Role</div>
+                        <div class="detail-meta-value">Lead UX Auditor</div>
+                    </div>
+                    <div class="detail-meta-item">
+                        <div class="detail-meta-label">Duration</div>
+                        <div class="detail-meta-value">3 Weeks</div>
+                    </div>
+                    <div class="detail-meta-item">
+                        <div class="detail-meta-label">Method</div>
+                        <div class="detail-meta-value">Heuristic + Testing</div>
+                    </div>
+                    <div class="detail-meta-item">
+                        <div class="detail-meta-label">Participants</div>
+                        <div class="detail-meta-value">12 Users</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="detail-image-section">
+            <div class="detail-hero-image">
+                <img src="assets/banking app.webp" alt="Banking App Interface">
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <div class="detail-container">
+                <span class="detail-label">01 — Overview</span>
+                <h2 class="detail-section-title">The Challenge</h2>
+                <div class="detail-text">
+                    <p>A mid-sized digital bank approached me with a pressing concern: despite investing significantly in their mobile app, user retention and engagement were declining. Users were completing fewer transactions, and customer support tickets related to "can't find" and "app confusing" had increased by 40% over the past quarter.</p>
+                    <p>Their hypothesis was that their older demographic struggled with technology. Our research revealed a different story—the app itself had significant usability issues affecting users of all ages.</p>
+                </div>
+                <div class="challenge-grid">
+                    <div class="challenge-card">
+                        <div class="challenge-number">01</div>
+                        <h3 class="challenge-title">Hidden Features</h3>
+                        <p class="challenge-description">Core banking features buried 3+ levels deep in navigation, forcing users to tap through multiple screens.</p>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-number">02</div>
+                        <h3 class="challenge-title">Inconsistent Patterns</h3>
+                        <p class="challenge-description">Each screen used different interaction patterns, creating cognitive load and confusion.</p>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-number">03</div>
+                        <h3 class="challenge-title">Error-Prone Flows</h3>
+                        <p class="challenge-description">No confirmation steps for critical actions, leading to costly user errors and anxiety.</p>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-number">04</div>
+                        <h3 class="challenge-title">Trust Issues</h3>
+                        <p class="challenge-description">Lack of feedback for async operations made users uncertain about transaction status.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <div class="detail-container">
+                <span class="detail-label">02 — Process</span>
+                <h2 class="detail-section-title">Research Methodology</h2>
+                <div class="detail-text">
+                    <p>I conducted a mixed-methods study combining heuristic evaluation with empirical user testing to ensure both expert and user perspectives were captured.</p>
+                </div>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Heuristic Evaluation</h4>
+                            <p>Systematic review against Nielsen's 10 usability heuristics, identifying 12 initial issues across 5 screens.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Competitive Analysis</h4>
+                            <p>Compared against 5 leading banking apps to establish industry benchmarks and identify best practices.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>User Testing (12 Participants)</h4>
+                            <p>Remote moderated sessions with real users performing key tasks: transfers, balance checks, and bill payments.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Synthesis & Prioritization</h4>
+                            <p>Used severity ratings and impact analysis to prioritize findings into actionable recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <div class="detail-container">
+                <span class="detail-label">03 — Findings</span>
+                <h2 class="detail-section-title">Key Usability Issues</h2>
+                <p class="detail-text" style="margin-bottom: 24px;">We identified 12 critical issues across 4 categories. Here are the most impactful findings:</p>
+                
+                <div class="findings-table">
+                    <div class="finding-row">
+                        <span class="finding-id">#1</span>
+                        <span class="finding-name">Transfer feature buried under 3 navigation levels</span>
+                        <span class="finding-severity severity-high">High</span>
+                        <span class="finding-impact">67% couldn't find</span>
+                    </div>
+                    <div class="finding-row">
+                        <span class="finding-id">#2</span>
+                        <span class="finding-name">Inconsistent error message formats</span>
+                        <span class="finding-severity severity-high">High</span>
+                        <span class="finding-impact">Recovery unclear</span>
+                    </div>
+                    <div class="finding-row">
+                        <span class="finding-id">#3</span>
+                        <span class="finding-name">No confirmation for transfers over $1,000</span>
+                        <span class="finding-severity severity-high">High</span>
+                        <span class="finding-impact">User anxiety</span>
+                    </div>
+                    <div class="finding-row">
+                        <span class="finding-id">#4</span>
+                        <span class="finding-name">No feedback for biometric authentication</span>
+                        <span class="finding-severity severity-medium">Medium</span>
+                        <span class="finding-impact">Uncertainty</span>
+                    </div>
+                    <div class="finding-row">
+                        <span class="finding-id">#5</span>
+                        <span class="finding-name">Missing loading states for async operations</span>
+                        <span class="finding-severity severity-medium">Medium</span>
+                        <span class="finding-impact">重复操作</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <div class="detail-container">
+                <span class="detail-label">04 — Solutions</span>
+                <h2 class="detail-section-title">Design Recommendations</h2>
+                <div class="solution-cards">
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">🏠</div>
+                            <h3 class="solution-title">Home Screen Quick Actions</h3>
+                        </div>
+                        <p class="solution-description">Moved money transfer to the home screen with prominent placement, reducing navigation from 3 taps to 1.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">🔄</div>
+                            <h3 class="solution-title">Unified Error System</h3>
+                        </div>
+                        <p class="solution-description">Created consistent error messages with clear recovery paths and helpful suggestions for each error type.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">✓</div>
+                            <h3 class="solution-title">Confirmation Modal</h3>
+                        </div>
+                        <p class="solution-description">Added mandatory confirmation step with details for transfers over $500, showing amount, recipient, and fee.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">👆</div>
+                            <h3 class="solution-title">Biometric Feedback</h3>
+                        </div>
+                        <p class="solution-description">Implemented haptic feedback and animated confirmation for successful authentication.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">⏳</div>
+                            <h3 class="solution-title">Progress Indicators</h3>
+                        </div>
+                        <p class="solution-description">Added skeleton loaders and progress bars for all async operations exceeding 1 second.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">♿</div>
+                            <h3 class="solution-title">Accessibility Audit</h3>
+                        </div>
+                        <p class="solution-description">Fixed all WCAG 2.1 AA violations, including touch targets, color contrast, and screen reader support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="detail-container">
+                <span class="detail-label" style="display: block; text-align: center;">05 — Impact</span>
+                <h2 class="detail-section-title" style="text-align: center; margin-top: 16px;">Measured Results</h2>
+                <p class="detail-text" style="text-align: center; max-width: 600px; margin: 0 auto;">Three months post-implementation, the client reported significant improvements across all key metrics.</p>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-value">34%</div>
+                        <div class="result-label">Task Completion Rate</div>
+                        <div class="result-change">↑ from baseline</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value">52%</div>
+                        <div class="result-label">Transfer Time</div>
+                        <div class="result-change">↓ reduction</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value">89%</div>
+                        <div class="result-label">User Satisfaction</div>
+                        <div class="result-change">↑ from 61%</div>
+                    </div>
+                </div>
+
+                <div class="quote-section">
+                    <p class="quote-text">"The improvements didn't just make the app easier to use—they restored user trust. Our NPS score increased by 18 points in one quarter."</p>
+                    <p class="quote-author">— Product Director, Digital Bank</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <div class="detail-container">
+                <span class="detail-label">06 — Learnings</span>
+                <h2 class="detail-section-title">Key Takeaways</h2>
+                <div class="detail-text">
+                    <p>This audit reinforced several principles I apply to every UX project:</p>
+                    <p><strong>1. Test with real users early.</strong> The client's assumption about "older users not understanding technology" was wrong. The problem was poor design, not user capability.</p>
+                    <p><strong>2. Consistency builds trust.</strong> Each inconsistency in the app eroded user confidence. Unified patterns created a sense of reliability.</p>
+                    <p><strong>3. Feedback is critical.</strong> Users need confirmation that their actions succeeded—especially for financially significant operations.</p>
+                    <p><strong>4. Severity ≠ Priority.</strong> A "low severity" issue affecting frequently-used features warrants higher priority than a "high severity" issue in rarely-accessed screens.</p>
+                </div>
+                <div class="nav-cards">
+                    <a href="case-studies.html" class="nav-card">
+                        <div class="nav-card-image">
+                            <img src="assets/E-commerce.webp" alt="E-commerce">
+                        </div>
+                        <div class="nav-card-content">
+                            <div class="nav-card-label">Next Case Study</div>
+                            <div class="nav-card-title">E-commerce Checkout Flow →</div>
+                        </div>
+                    </a>
+                    <a href="index.html" class="nav-card">
+                        <div class="nav-card-image">
+                            <img src="assets/analytics dashboard.webp" alt="Dashboard">
+                        </div>
+                        <div class="nav-card-content">
+                            <div class="nav-card-label">Back to</div>
+                            <div class="nav-card-title">All Case Studies →</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">⚡ UX Audit</span>
+                <p class="footer-tagline">Making products better, one audit at a time.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <a href="index.html#work" class="footer-link">Work</a>
+                    <a href="case-studies.html" class="footer-link">Case Studies</a>
+                    <a href="index.html#about" class="footer-link">About</a>
+                    <a href="index.html#contact" class="footer-link">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 UX Audit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

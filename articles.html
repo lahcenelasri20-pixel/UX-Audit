@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles - UX Audit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        .articles-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 24px;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .articles-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(15, 15, 15, 0.85) 0%, rgba(15, 15, 15, 0.95) 100%);
+            pointer-events: none;
+        }
+
+        .articles-hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(62, 207, 142, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(62, 207, 142, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .articles-hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .articles-title {
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .articles-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+.articles-filters {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding: 24px;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .filters-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filters-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            padding: 8px 16px 8px 40px;
+            font-size: 14px;
+            color: var(--text-primary);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            outline: none;
+            transition: all 200ms ease;
+            width: 240px;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--text-primary);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            opacity: 0.5;
+        }
+
+        .view-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+        }
+
+        .view-btn {
+            padding: 6px;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 200ms ease;
+        }
+
+        .view-btn:hover {
+            color: var(--text-secondary);
+        }
+
+        .view-btn.active {
+            color: var(--text-primary);
+            background: var(--bg-primary);
+        }
+
+        .articles-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .articles-grid.list-view .article-card {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+        }
+
+        .articles-grid.list-view .article-image {
+            aspect-ratio: auto;
+            height: 100%;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: transparent;
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-secondary);
+            border-color: var(--border-prominent);
+        }
+
+        .filter-btn.active {
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+            background: var(--bg-primary);
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding: 48px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .article-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            display: block;
+        }
+
+        .article-card:hover {
+            border-color: var(--border-light);
+        }
+
+        .article-image {
+            aspect-ratio: 16/9;
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-content {
+            padding: 24px;
+        }
+
+        .article-category {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--brand-green);
+            padding: 4px 8px;
+            background: rgba(62, 207, 142, 0.1);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+        }
+
+        .article-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .article-description {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1024px) {
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .articles-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <span class="logo-text">UX Audit</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#work" class="nav-link">Work</a>
+                <a href="case-studies.html" class="nav-link">Case Studies</a>
+                <a href="articles.html" class="nav-link">Articles</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <a href="index.html#contact" class="nav-cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="articles-hero">
+            <div class="articles-hero-bg"></div>
+            <div class="articles-hero-pattern"></div>
+            <div class="articles-hero-content">
+                <span class="section-label">BLOG</span>
+                <h1 class="articles-title">Articles</h1>
+                <p class="articles-subtitle">Thoughts on UX design, usability, and creating better digital experiences.</p>
+            </div>
+        </section>
+
+        <div class="articles-filters">
+            <div class="filters-left">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">UX Research</button>
+                <button class="filter-btn">Usability</button>
+                <button class="filter-btn">Design Systems</button>
+                <button class="filter-btn">Accessibility</button>
+            </div>
+            <div class="filters-right">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Search articles...">
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <circle cx="4" cy="6" r="1.5" fill="currentColor"></circle>
+                            <circle cx="4" cy="12" r="1.5" fill="currentColor"></circle>
+                            <circle cx="4" cy="18" r="1.5" fill="currentColor"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <section class="articles-grid">
+            <article class="article-card" onclick="window.location.href='article-detail.html'" style="cursor: pointer;">
+                <div class="article-image">
+                    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">📊</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    <span class="article-category">UX Research</span>
+                    <h3 class="article-title">The Art of Heuristic Evaluation</h3>
+                    <p class="article-description">A comprehensive guide to conducting effective heuristic evaluations and identifying usability issues in your products.</p>
+                    <div class="article-meta">
+                        <span>5 min read</span>
+                        <span>Apr 15, 2026</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card" onclick="window.location.href='article-detail.html'" style="cursor: pointer;">
+                <div class="article-image">
+                    <div style="background: linear-gradient(135deg, #2d1b4e 0%, #1a1a2e 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">♿</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    <span class="article-category">Accessibility</span>
+                    <h3 class="article-title">Designing for Everyone</h3>
+                    <p class="article-description">Why accessibility matters and how to make your designs inclusive for users with disabilities.</p>
+                    <div class="article-meta">
+                        <span>7 min read</span>
+                        <span>Apr 10, 2026</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card" onclick="window.location.href='article-detail.html'" style="cursor: pointer;">
+                <div class="article-image">
+                    <div style="background: linear-gradient(135deg, #0f2027 0%, #203a43 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">🎯</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    <span class="article-category">Usability</span>
+                    <h3 class="article-title">Measuring Usability Success</h3>
+                    <p class="article-description">Key metrics and methods for measuring the success of your UX design initiatives.</p>
+                    <div class="article-meta">
+                        <span>6 min read</span>
+                        <span>Apr 5, 2026</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card" onclick="window.location.href='article-detail.html'" style="cursor: pointer;">
+                <div class="article-image">
+                    <div style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">🎨</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    <span class="article-category">Design Systems</span>
+                    <h3 class="article-title">Building Scalable Design Systems</h3>
+                    <p class="article-description">How to create and maintain design systems that scale with your organization.</p>
+                    <div class="article-meta">
+                        <span>8 min read</span>
+                        <span>Mar 28, 2026</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card" onclick="window.location.href='article-detail.html'" style="cursor: pointer;">
+                <div class="article-image">
+                    <div style="background: linear-gradient(135deg, #134e5e 0%, #71b280 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">🔍</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    <span class="article-category">UX Research</span>
+                    <h3 class="article-title">User Interview Best Practices</h3>
+                    <p class="article-description">Tips and techniques for conducting effective user interviews that yield actionable insights.</p>
+                    <div class="article-meta">
+                        <span>6 min read</span>
+                        <span>Mar 20, 2026</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card" onclick="window.location.href='article-detail.html'" style="cursor: pointer;">
+                <div class="article-image">
+                    <div style="background: linear-gradient(135deg, #3a1c71 0%, #d76d77 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 48px;">📱</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    <span class="article-category">Usability</span>
+                    <h3 class="article-title">Mobile UX Patterns</h3>
+                    <p class="article-description">Common mobile UX patterns and when to use them for optimal user experience.</p>
+                    <div class="article-meta">
+                        <span>5 min read</span>
+                        <span>Mar 12, 2026</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">⚡ UX Audit</span>
+                <p class="footer-tagline">Making products better, one audit at a time.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <a href="index.html#work" class="footer-link">Work</a>
+                    <a href="case-studies.html" class="footer-link">Case Studies</a>
+                    <a href="articles.html" class="footer-link">Articles</a>
+                    <a href="index.html#about" class="footer-link">About</a>
+                    <a href="index.html#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Social</h4>
+                    <a href="#" class="footer-link">LinkedIn</a>
+                    <a href="#" class="footer-link">Twitter</a>
+                    <a href="#" class="footer-link">Dribbble</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 UX Audit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const articles = document.querySelectorAll('.article-card');
+
+            articles.forEach((article, index) => {
+                gsap.set(article, { opacity: 0, y: 40 });
+
+                gsap.to(article, {
+                    scrollTrigger: {
+                        trigger: article,
+                        start: 'top 85%'
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.6,
+                    delay: index * 0.1,
+                    ease: 'power3.out'
+                });
+            });
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const viewBtns = document.querySelectorAll('.view-btn');
+            const articlesGrid = document.querySelector('.articles-grid');
+            const searchInput = document.querySelector('.search-input');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+
+            viewBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    viewBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const view = btn.dataset.view;
+                    if (view === 'list') {
+                        articlesGrid.classList.add('list-view');
+                    } else {
+                        articlesGrid.classList.remove('list-view');
+                    }
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const query = e.target.value.toLowerCase();
+                    const articles = document.querySelectorAll('.article-card');
+                    
+                    articles.forEach(article => {
+                        const title = article.querySelector('.article-title').textContent.toLowerCase();
+                        const description = article.querySelector('.article-description').textContent.toLowerCase();
+                        const category = article.querySelector('.article-category').textContent.toLowerCase();
+                        
+                        if (title.includes(query) || description.includes(query) || category.includes(query)) {
+                            article.style.display = 'block';
+                        } else {
+                            article.style.display = 'none';
+                        }
+                    });
+                });
+            }
+        });
+        lucide.createIcons();
+    </script>
+</body>
+</html>

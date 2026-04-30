@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Heuristic Evaluation - UX Audit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --bg-deep: #0f0f0f;
+            --bg-primary: #171717;
+            --bg-surface: #1a1a1a;
+            --border-subtle: #242424;
+            --border-default: #2e2e2e;
+            --border-prominent: #363636;
+            --border-light: #393939;
+            --text-primary: #fafafa;
+            --text-secondary: #b4b4b4;
+            --text-muted: #898989;
+            --brand-green: #3ecf8e;
+            --brand-green-light: #00c573;
+            --green-border: rgba(62, 207, 142, 0.3);
+            --font-primary: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-mono: 'Source Code Pro', 'Office Code Pro', Menlo, monospace;
+        }
+
+        .article-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 64px;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(15, 15, 15, 0.85) 0%, rgba(15, 15, 15, 0.95) 100%);
+            pointer-events: none;
+        }
+
+        .article-hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(62, 207, 142, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(62, 207, 142, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .article-hero-content {
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .article-category-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--brand-green);
+            margin-bottom: 24px;
+            padding: 8px 16px;
+            border: 1px solid var(--green-border);
+            border-radius: var(--radius-pill);
+        }
+
+        .article-title {
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .article-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .article-cover {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .article-cover-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            overflow: hidden;
+        }
+
+        .article-body {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 64px 24px;
+        }
+
+        .article-section {
+            margin-bottom: 48px;
+        }
+
+        .article-lead {
+            font-size: 20px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .article-content {
+            font-size: 17px;
+            line-height: 1.75;
+            color: var(--text-secondary);
+        }
+
+        .article-content p {
+            margin-bottom: 20px;
+        }
+
+        .article-content h2 {
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin: 48px 0 24px;
+        }
+
+        .article-content h3 {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin: 32px 0 16px;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 20px 0;
+            padding-left: 24px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+        }
+
+        .article-quote {
+            border-left: 3px solid var(--brand-green);
+            padding: 24px 32px;
+            margin: 40px 0;
+            background: var(--bg-surface);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .article-quote p {
+            font-size: 18px;
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .article-quote cite {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .article-tags {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .article-tag {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 6px 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-sm);
+        }
+
+        .article-share {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 32px;
+            padding: 24px;
+            background: var(--bg-surface);
+            border-radius: var(--radius-md);
+        }
+
+        .share-label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .share-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--border-prominent);
+        }
+
+        .related-articles {
+            background: var(--bg-deep);
+            padding: 64px 24px;
+        }
+
+        .related-title {
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .related-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 200ms ease;
+            cursor: pointer;
+        }
+
+        .related-card:hover {
+            border-color: var(--border-light);
+        }
+
+        .related-image {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #2d1b4e 0%, #1a1a2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .related-content {
+            padding: 20px;
+        }
+
+        .related-category {
+            font-size: 11px;
+            color: var(--brand-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .related-card-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 32px;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .article-meta {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <span class="logo-text">UX Audit</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#work" class="nav-link">Work</a>
+                <a href="case-studies.html" class="nav-link">Case Studies</a>
+                <a href="articles.html" class="nav-link">Articles</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <a href="index.html#contact" class="nav-cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="article-hero">
+            <div class="article-hero-bg"></div>
+            <div class="article-hero-pattern"></div>
+            <div class="article-hero-content">
+                <span class="article-category-tag">UX Research</span>
+                <h1 class="article-title">The Art of Heuristic Evaluation</h1>
+                <div class="article-meta">
+                    <span class="article-meta-item">
+                        <span>📅</span>
+                        <span>April 15, 2026</span>
+                    </span>
+                    <span class="article-meta-item">
+                        <span>⏱️</span>
+                        <span>5 min read</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="article-cover">
+            <div class="article-cover-image">📊</div>
+        </section>
+
+        <article class="article-body">
+            <div class="article-section">
+                <p class="article-lead">Heuristic evaluation is one of the most valuable methods in a UX designer's toolkit. When conducted properly, it can uncover critical usability issues that might otherwise go unnoticed until user testing—saving time, money, and potential user frustration.</p>
+                
+                <div class="article-content">
+                    <h2>What is Heuristic Evaluation?</h2>
+                    <p>A heuristic evaluation is a usability inspection method where evaluators examine the interface and judge its compliance with recognized usability principles (the "heuristics"). It was introduced by Jakob Nielsen in the 1990s as a quick and cost-effective way to identify usability issues without the need for user testing.</p>
+                    
+                    <p>The method involves having one or more evaluators look at the interface and compare it against a set of usability heuristics. Each evaluator works independently, then findings are combined and prioritized based on severity.</p>
+
+                    <h2>The 10 Usability Heuristics</h2>
+                    <ol>
+                        <li><strong>Visibility of system status</strong> — The system should always keep users informed about what's happening.</li>
+                        <li><strong>Match between system and real world</strong> — The system should speak the user's language.</li>
+                        <li><strong>User control and freedom</strong> — Users often choose system functions by mistake.</li>
+                        <li><strong>Consistency and standards</strong> — Users shouldn't have to wonder if different words mean the same thing.</li>
+                        <li><strong>Error prevention</strong> — Even better than good error messages is a careful design.</li>
+                        <li><strong>Recognition rather than recall</strong> — Minimize the user's memory load.</li>
+                        <li><strong>Flexibility and efficiency of use</strong> — Accelerators (not always visible) may speed up expert users.</li>
+                        <li><strong>Aesthetic and minimalist design</strong> — Dialogues should not contain information which is irrelevant.</li>
+                        <li><strong>Help users recognize, diagnose, and recover from errors</strong> — Error messages should be expressed in plain language.</li>
+                        <li><strong>Help and documentation</strong> — It's best if the system doesn't need documentation.</li>
+                    </ol>
+
+                    <h2>How to Conduct a Heuristic Evaluation</h2>
+                    <h3>Step 1: Define the Scope</h3>
+                    <p>Before starting, identify which parts of the interface you'll evaluate and which heuristics are most relevant to your context.</p>
+
+                    <h3>Step 2: Create an Evaluation Form</h3>
+                    <p>Document each heuristic with a brief description so evaluators can reference them during the evaluation.</p>
+
+                    <h3>Step 3: Conduct the Evaluation</h3>
+                    <p>Each evaluator independently examines the interface, noting any issues they find. They should rate each issue by severity:</p>
+                    <ul>
+                        <li><strong>0</strong> — Not a usability problem</li>
+                        <li><strong>1</strong> — Cosmetic problem</li>
+                        <li><strong>2</strong> — Minor usability issue</li>
+                        <li><strong>3</strong> — Major usability issue</li>
+                        <li><strong>4</strong> — Usability catastrophe</li>
+                    </ul>
+
+                    <h3>Step 4: Consolidate Findings</h3>
+                    <p>After all evaluations are complete, bring together the findings. Remove duplicates, group similar issues, and prioritize based on severity scores.</p>
+
+                    <div class="article-quote">
+                        <p>"The return on investment of heuristic evaluation is good. Even a small test with 5 users often uncovers 85% of usability issues."</p>
+                        <cite>— Jakob Nielsen</cite>
+                    </div>
+
+                    <h2>Best Practices</h2>
+                    <p>Here are some tips to get the most out of your heuristic evaluations:</p>
+                    <ul>
+                        <li><strong>Use 3-5 evaluators</strong> — This provides a good balance between coverage and cost.</li>
+                        <li><strong>Evaluate independently first</strong> — Individual evaluations are more honest and thorough.</li>
+                        <li><strong>Take breaks</strong> — Fatigue leads to missed issues. Limit sessions to 1-2 hours.</li>
+                        <li><strong>Document everything</strong> — Include screenshots, descriptions, and severity ratings.</li>
+                    </ul>
+
+                    <h2>Conclusion</h2>
+                    <p>Heuristic evaluation is a powerful, low-cost method for identifying usability issues early in the design process. While it doesn't replace user testing, it complement it well and should be part of every UX designer's workflow.</p>
+                    <p>By following these guidelines and using Nielsen's heuristics as a framework, you can conduct meaningful evaluations that will significantly improve the usability of your products.</p>
+                </div>
+            </div>
+
+            <div class="article-tags">
+                <span class="article-tag">#UXResearch</span>
+                <span class="article-tag">#HeuristicEvaluation</span>
+                <span class="article-tag">#Usability</span>
+                <span class="article-tag">#Methods</span>
+            </div>
+
+            <div class="article-share">
+                <span class="share-label">Share this article:</span>
+                <div class="share-buttons">
+                    <button class="share-btn" title="Share on LinkedIn">in</button>
+                    <button class="share-btn" title="Share on Twitter">𝕏</button>
+                    <button class="share-btn" title="Copy link">🔗</button>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <section class="related-articles">
+        <h2 class="related-title">Related Articles</h2>
+        <div class="related-grid">
+            <div class="related-card">
+                <a href="article-detail.html" style="text-decoration: none;">
+                    <div class="related-image">♿</div>
+                    <div class="related-content">
+                        <div class="related-category">Accessibility</div>
+                        <div class="related-card-title">Designing for Everyone</div>
+                    </div>
+                </a>
+            </div>
+            <div class="related-card">
+                <a href="article-detail.html" style="text-decoration: none;">
+                    <div class="related-image">🎯</div>
+                    <div class="related-content">
+                        <div class="related-category">Usability</div>
+                        <div class="related-card-title">Measuring Usability Success</div>
+                    </div>
+                </a>
+            </div>
+            <div class="related-card">
+                <a href="article-detail.html" style="text-decoration: none;">
+                    <div class="related-image">🎨</div>
+                    <div class="related-content">
+                        <div class="related-category">Design Systems</div>
+                        <div class="related-card-title">Building Scalable Design Systems</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">⚡ UX Audit</span>
+                <p class="footer-tagline">Making products better, one audit at a time.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <a href="index.html#work" class="footer-link">Work</a>
+                    <a href="case-studies.html" class="footer-link">Case Studies</a>
+                    <a href="articles.html" class="footer-link">Articles</a>
+                    <a href="index.html#about" class="footer-link">About</a>
+                    <a href="index.html#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Social</h4>
+                    <a href="#" class="footer-link">LinkedIn</a>
+                    <a href="#" class="footer-link">Twitter</a>
+                    <a href="#" class="footer-link">Dribbble</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 UX Audit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.from('.article-hero-content > *', {
+                opacity: 0,
+                y: 30,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: 'power3.out'
+            });
+        });
+        lucide.createIcons();
+    </script>
+</body>
+</html>
